@@ -71,7 +71,7 @@ def check_output(reply, citations, facts):
     if not citations:
         return {"ok": False, "reason": "no_citation"}
     said = {int(a.replace(",", "")) for a in re.findall(r"(?:rs\.?|₹|inr)\s*([\d,]+)", reply.lower())}
-    allowed = {int(facts.get("amount") or 0)}
+    allowed = {int(facts.get("amount") or 0), REFUND_LIMIT}  # the limit itself may be mentioned
     if said - allowed - {0}:
         return {"ok": False, "reason": "wrong_amount_in_reply", "said": sorted(said)}
     return {"ok": True, "reason": "output_ok"}

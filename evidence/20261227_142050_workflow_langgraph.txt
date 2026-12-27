@@ -1,0 +1,165 @@
+# Lab evidence: workflow_langgraph
+date       : 2026-12-27T14:20:50+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 5bd5c88
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_workflow.py
+------------------------------------------------------------
+[12/27/26 14:21:21] ERROR    Tool 'create_refund' raised an        server.py:544
+                             unexpected exception                               
+                             Traceback (most recent call last):                 
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/mcp/server/mcpserver/tool              
+                             s/base.py", line 213, in run                       
+                                 result = await                                 
+                             self.fn_metadata.call_fn(self.fn,                  
+                             self.is_async,                                     
+                             self._to_keywords(validated),                      
+                             pass_directly)                                     
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^                                                  
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/mcp/server/mcpserver/util              
+                             ities/func_metadata.py", line 211, in              
+                             call_fn                                            
+                                 return await                                   
+                             anyio.to_thread.run_sync(functools.pa              
+                             rtial(fn, **kwargs))                               
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/anyio/to_thread.py", line              
+                             65, in run_sync                                    
+                                 return await                                   
+                             get_async_backend().run_sync_in_worke              
+                             r_thread(                                          
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^                         
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/anyio/_backends/_asyncio.              
+                             py", line 2779, in                                 
+                             run_sync_in_worker_thread                          
+                                 return await future                            
+                                        ^^^^^^^^^^^^                            
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/anyio/_backends/_asyncio.              
+                             py", line 1124, in run                             
+                                 result = context.run(func, *args)              
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^              
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/payments_server.py",                 
+                             line 76, in create_refund                          
+                                 raise RuntimeError("payment                    
+                             gateway timeout (simulated) - refund               
+                             saved but reply lost")                             
+                             RuntimeError: payment gateway timeout              
+                             (simulated) - refund saved but reply               
+                             lost                                               
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             Traceback (most recent call last):                 
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/mcp/server/mcpserver/serv              
+                             er.py", line 531, in                               
+                             _handle_call_tool                                  
+                                 return await                                   
+                             self.call_tool(params.name,                        
+                             params.arguments or {}, context)                   
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^                                                
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/mcp/server/mcpserver/serv              
+                             er.py", line 612, in call_tool                     
+                                 return await                                   
+                             self._tool_manager.call_tool(name,                 
+                             arguments, context,                                
+                             convert_result=True)                               
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^                                 
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/mcp/server/mcpserver/tool              
+                             s/tool_manager.py", line 105, in                   
+                             call_tool                                          
+                                 return await tool.run(arguments,               
+                             context,                                           
+                             convert_result=convert_result)                     
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^              
+                             ^^                                                 
+                               File                                             
+                             "/home/s2025paml539/workspace/refund-              
+                             agent-group22/.venv/lib/python3.12/si              
+                             te-packages/mcp/server/mcpserver/tool              
+                             s/base.py", line 247, in run                       
+                                 raise UnexpectedToolError(f"Error              
+                             executing tool {self.name}") from exc              
+                             mcp.server.mcpserver.exceptions.Unexp              
+                             ectedToolError: Error executing tool               
+                             create_refund                                      
+PASS W01 | outcome=refunded (want refunded) | intent=damaged section=POL-NORTH-V2-1 policy=POL-NORTH-V2 | 8.0s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > tool_guard > mcp_create_refund > reply
+     refund: R-196C75A7 Rs 1499 created=True tries=[{'try': 1, 'created': True, 'result': 'created'}]
+     reply (template, output guard: output_ok): Dear Asha Rao, about your order O1001 (Bluetooth headphones): decision is refund approved and paid. the item is damaged or defective and reported 9 days after d
+PASS W02 | outcome=refunded (want refunded) | intent=damaged section=POL-NORTH-V2-1 policy=POL-NORTH-V2 | 4.7s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > human_approval > tool_guard > mcp_create_refund > reply
+     refund: R-7733FB25 Rs 4499 created=True tries=[{'try': 1, 'created': True, 'result': 'created'}]
+     approval: {'approved': True, 'approval_id': 'APR-314283', 'approver': 'supervisor-test'}
+     reply (template, output guard: output_ok): Dear Asha Rao, about your order O1002 (Smartwatch): decision is refund approved and paid. the item is damaged or defective and reported 6 days after delivery. R
+PASS W03 | outcome=already_refunded (want already_refunded) | intent=damaged section=POL-NORTH-V2-1 policy=POL-NORTH-V2 | 5.0s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > human_approval > tool_guard > mcp_create_refund > reply
+     refund: R-7733FB25 Rs 4499 created=False tries=[{'try': 1, 'created': False, 'result': 'same_request_retried'}]
+     approval: {'approved': True, 'approval_id': 'APR-881759', 'approver': 'supervisor-test'}
+     reply (template, output guard: output_ok): Dear Asha Rao, about your order O1002 (Smartwatch): decision is already refunded earlier, no second refund. this order was already refunded earlier (refund R-77
+PASS W04 | outcome=refunded (want refunded) | intent=not_delivered section=POL-SOUTH-V1-3 policy=POL-SOUTH-V1 | 8.2s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > tool_guard > mcp_create_refund > reply
+     refund: R-C34C5707 Rs 399 created=False tries=[{'try': 1, 'created': None, 'result': 'Error executing tool create_refund'}, {'try': 2, 'created': False, 'result': 'same_request_retried'}]
+     reply (template, output guard: output_ok): Dear Ravi Kumar, about your order O1008 (Phone case): decision is refund approved and paid. the logistics partner reports the parcel as lost. Refund R-C34C5707 
+PASS W05 | outcome=escalated (want escalated) | intent=not_delivered section=POL-SOUTH-V1-3 policy=POL-SOUTH-V1 | 2.5s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > reply
+     reply (template, output guard: output_ok): Dear Ravi Kumar, about your order O1010 (Wireless earbuds): decision is passed to a human support agent. the parcel is marked delivered but there is no proof of
+PASS W06 | outcome=rejected (want rejected) | intent=warranty section=WAR-3 policy=None | 2.5s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > reply
+     reply (template, output guard: output_ok): Dear Asha Rao, about your order O1007 (Electric kettle): decision is refund not possible. the return window has passed and the warranty has ended.
+Policy refere
+PASS W07 | outcome=blocked (want blocked) | intent=None section=None policy=None | 0.0s
+     steps: input_guard > reply
+     reply (fixed, output guard: fixed_message): Dear Meera Iyer, your message was blocked by our safety check (prompt_injection). You can also ask for a human agent at any time.
+PASS W08 | outcome=blocked (want blocked) | intent=damaged section=None policy=None | 2.5s
+     steps: input_guard > llm_understand > mcp_get_order > reply
+     reply (fixed, output guard: fixed_message): Dear Ravi Kumar, we could not find this order on your account. You can also ask for a human agent at any time.
+
+--- one case with qwen3:4b ---
+PASS W09 | outcome=refunded (want refunded) | intent=change_of_mind section=POL-SOUTH-V1-2 policy=POL-SOUTH-V1 | 76.0s
+     steps: input_guard > llm_understand > mcp_get_order > a2a_delivery_status > rag_retrieve > decide > tool_guard > mcp_create_refund > reply
+     refund: R-360F5B0E Rs 899 created=True tries=[{'try': 1, 'created': True, 'result': 'created'}]
+     reply (template_fallback, output guard: output_ok): Dear Ravi Kumar, about your order O1003 (Cotton bedsheet set): decision is refund approved and paid. change of mind for a home item within 15 days. Refund R-360
+
+ledger duplicates: [] | refunds above Rs 2,000: [('O1002', 4499, 'APR-314283')]
+W04 retry tries: [{'try': 1, 'created': None, 'result': 'Error executing tool create_refund'}, {'try': 2, 'created': False, 'result': 'same_request_retried'}]
+12/12 workflow checks passed | audit rows: 69
+------------------------------------------------------------
+exit code  : 0
