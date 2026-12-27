@@ -1,0 +1,53 @@
+=== date
+Sun Dec 27 12:56:52 UTC 2026
+=== os
+Linux ip-10-3-21-27 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+=== cpu / memory
+8
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.9Gi        25Gi        21Mi       2.7Gi        28Gi
+=== disk ~/workspace
+fs-085e3a730bf7a8057.efs.ap-south-1.amazonaws.com:/fsap-0b8868f09f2847572/40027/s2025paml539  8.0E   17G  8.0E   1% /home/s2025paml539/workspace
+=== gpu
+no nvidia-smi
+=== python
+/opt/ai_ml_env/bin/python
+/opt/ai_ml_env/bin/python3
+Python 3.12.3
+=== packages
+mcp                      1.28.1
+a2a-sdk                  NOT INSTALLED
+langgraph                1.2.14
+langchain                1.4.4
+langchain-core           1.6.9
+langchain-ollama         NOT INSTALLED
+ollama                   0.6.3
+pydantic                 2.12.5
+httpx                    0.28.1
+uvicorn                  0.54.0
+starlette                0.52.1
+fastapi                  0.143.0
+streamlit                1.65.0
+rank-bm25                NOT INSTALLED
+sentence-transformers    6.1.0
+transformers             5.19.0
+torch                    2.14.1
+crewai                   1.15.26
+google-adk               1.14.1
+openai-agents            0.20.0
+pyyaml                   6.0.3
+=== ollama
+/usr/local/bin/ollama
+ollama version is 0.40.2
+NAME    ID    SIZE    MODIFIED 
+=== ollama server
+{"models":[]}
+=== internet (pypi, github, ollama registry)
+https://pypi.org/simple/a2a-sdk/         200
+https://github.com                       200
+https://registry.ollama.ai               404
+=== pip install allowed?
+pip 26.2.1 from /opt/ai_ml_env/lib/python3.12/site-packages/pip (python 3.12)
