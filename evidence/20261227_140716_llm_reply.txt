@@ -1,0 +1,14 @@
+# Lab evidence: llm_reply
+date       : 2026-12-27T14:07:16+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 607b8ed
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_reply.py
+------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/s2025paml539/workspace/refund-agent-group22/tests/check_reply.py", line 5, in <module>
+    from llm import OllamaLLM, reply_ok
+ImportError: cannot import name 'reply_ok' from 'llm' (/home/s2025paml539/workspace/refund-agent-group22/llm.py)
+------------------------------------------------------------
+exit code  : 1
