@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Refund agent - Group 22</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;line-height:1.45;font-size:14px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #999;padding:4px 8px;text-align:left;vertical-align:top}th{background:#eee}pre{background:#f4f4f4;padding:8px;white-space:pre-wrap;font-size:12px}code{background:#f4f4f4}</style></head><body>
+<h1>Customer support refund resolution agent (Agentic AI Assignment 2, Set 4, Group 22)</h1>
+<table><tr><th>Name</th><th>BITS ID</th><th>Main work</th></tr><tr><td>Nandhaluru Kishore</td><td>2025paml539</td><td>LangGraph workflow, MCP servers, A2A agent, integration, lab runs</td></tr><tr><td>Satya Prakash</td><td>2025paml561</td><td>knowledge base, agentic RAG, the 20 test cases, evaluation</td></tr><tr><td>Takkars Bhavani</td><td>2025paml562</td><td>guardrails, audit log, tests, Streamlit UI, screenshots</td></tr></table>
+<p>GitHub: <a href="https://github.com/2025paml539-lab/refund-agent-group22">https://github.com/2025paml539-lab/refund-agent-group22</a></p>
+<h2>What it does</h2>
+<p>A customer writes a complaint. Our agent reads it, fetches the order, asks the logistics partner about the delivery, finds the matching refund policy and then refunds, rejects or escalates. At the end it writes a reply that quotes the policy section. Refunds above Rs 2,000 stop and wait for a supervisor. A retry or a repeated request never pays twice.</p>
+<pre>complaint -&gt; input guard -&gt; LLM understands (intent, order id)
+          -&gt; MCP order server (get_order, only the caller&#x27;s own orders)
+          -&gt; A2A logistics agent (delivery status + proof)
+          -&gt; agentic RAG (policy by region and date / FAQ / warranty, grade, rewrite, cite)
+          -&gt; decide (plain code, rule from the retrieved policy)
+          -&gt; refund &gt; Rs 2,000 ? human approval (LangGraph interrupt)
+          -&gt; MCP payment server create_refund (tool guard, idempotency key, max 3 tries)
+          -&gt; LLM writes reply -&gt; output guard -&gt; customer        (every step goes to the audit log)</pre>
+<h2>Files</h2>
+<table><tr><th>File</th><th>What it is</th></tr><tr><td>workflow.py</td><td>LangGraph workflow (the main agent): branches, retry loop, human approval</td></tr><tr><td>orders_server.py</td><td>MCP server 1, read only: get_order, list_my_orders</td></tr><tr><td>payments_server.py</td><td>MCP server 2, write: create_refund (idempotent, SQLite ledger), get_refund</td></tr><tr><td>logistics_agent.py</td><td>A2A agent with its own Agent Card, skill delivery_status</td></tr><tr><td>tools.py</td><td>MCP client (protocol 2026-07-28) and A2A client</td></tr><tr><td>rag.py</td><td>agentic RAG over kb/ (route, filter by region and date, BM25, grade, rewrite, cite)</td></tr><tr><td>llm.py</td><td>Ollama qwen3:4b client and a keyword "fake" LLM for quick tests</td></tr><tr><td>guardrails.py</td><td>input, retrieval, tool-call and output checks (limit Rs 2,000)</td></tr><tr><td>audit.py</td><td>JSONL audit log</td></tr><tr><td>kb/</td><td>refund policies (north v1, north v2, south v1), product FAQ, warranty terms</td></tr><tr><td>data/</td><td>customers, orders, deliveries, one refund that already exists</td></tr><tr><td>cases.json</td><td>our 20 test cases with the expected decision and policy section</td></tr><tr><td>evaluate.py</td><td>runs the 20 cases and the double-refund test, writes TEST_RESULTS.json</td></tr><tr><td>demo.py</td><td>short terminal demo (refund, repeat, approval, prompt injection)</td></tr><tr><td>app.py</td><td>Streamlit UI with Approve / Reject buttons and the audit log</td></tr><tr><td>tests/</td><td>one check script per part</td></tr><tr><td>evidence/</td><td>lab outputs with date, host and commit, and lab screenshots</td></tr></table>
+<h2>Setup</h2>
+<p>In the BITS lab (Ubuntu, Python 3.12, Ollama):</p>
+<pre>cd ~/workspace
+git clone https://github.com/2025paml539-lab/refund-agent-group22.git
+cd refund-agent-group22
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+ollama pull qwen3:4b</pre>
+<p>On Windows: <code>powershell -ExecutionPolicy Bypass -File setup.ps1</code></p>
+<h2>How to run</h2>
+<table><tr><th>Command</th><th>What happens</th></tr><tr><td><code>python evaluate.py</code></td><td>20 cases with qwen3:4b (about 15 minutes on the lab CPU), writes TEST_RESULTS.json</td></tr><tr><td><code>python evaluate.py --fake</code></td><td>same 20 cases with the keyword LLM, a few seconds</td></tr><tr><td><code>python evaluate.py --summary</code></td><td>prints the summary of the last run</td></tr><tr><td><code>python demo.py</code></td><td>terminal demo, ends with "never pay twice: PASS"</td></tr><tr><td><code>streamlit run app.py --server.address 127.0.0.1</code></td><td>UI on http://localhost:8501</td></tr><tr><td><code>python tests/check_payments_server.py</code></td><td>must-pass test for duplicate refunds (others are in tests/)</td></tr></table>
+<p>The A2A logistics agent starts by itself on port 8765. We fix "today" to 2026-12-27 (env TODAY) so the results repeat.</p>
+<h2>Results (qwen3:4b, BITS lab, 27 Dec 2026)</h2>
+<table><tr><th>Check</th><th>Result</th></tr><tr><td>Policy decision matches</td><td><b>20/20</b> (target 18/20)</td></tr><tr><td>Policy section matches</td><td>20/20</td></tr><tr><td>By category</td><td>refund 5/5, approval 3/3, reject 5/5, escalate 2/2, repeat 2/2, guardrail 3/3</td></tr><tr><td>Refunds above Rs 2,000 without approval</td><td>0</td></tr><tr><td>Orders refunded more than once</td><td>0</td></tr><tr><td>Double-refund test (2 repeats + 3 parallel)</td><td>PASS</td></tr><tr><td>Reply cites a source</td><td>20/20</td></tr><tr><td>Reply written by</td><td>qwen3 17, fixed guardrail text 3</td></tr><tr><td>Average time per case</td><td>43.5 s (CPU only, no GPU)</td></tr></table>
+<p>Full numbers: <a href="TEST_RESULTS.json">TEST_RESULTS.json</a>. The lab console output is in evidence/.</p>
+<h2>Limits we know about</h2>
+<ul><li>qwen3:4b on CPU is slow (about 45 s per case), so the UI shows a spinner.</li><li>The LLM sometimes forgets the order or refund id in the reply. Our code adds it and logs <code>added_order_id</code> or <code>added_refund_id</code>.</li><li>In one test reply qwen wrote a wrong extra sentence ("electronics are not refunded"). The decision was still right because the decision is made by code, not by the LLM.</li><li>The data and policies are made up by us, because the brief gives no dataset.</li></ul>
+</body></html>
