@@ -38,10 +38,12 @@ CARD = T.AgentCard(
         tags=["logistics", "delivery", "proof"], examples=["delivery status for O1006"])],
 )
 
+# await x only if it is awaitable (a2a-sdk mixes sync and async calls)
 async def aw(x):
     return await x if inspect.isawaitable(x) else x
 
 class LogisticsExecutor(AgentExecutor):
+    # handle one A2A task: read the order id, look up the delivery, return it as an artifact
     async def execute(self, context, event_queue):
         if getattr(context, "current_task", None) is None:
             await aw(event_queue.enqueue_event(new_task(context.task_id, context.context_id, T.TaskState.TASK_STATE_SUBMITTED)))
@@ -55,9 +57,11 @@ class LogisticsExecutor(AgentExecutor):
         await aw(updater.add_artifact([new_data_part(result)], name="delivery_status"))
         await aw(updater.complete())
 
+    # cancel a running A2A task
     async def cancel(self, context, event_queue):
         await aw(TaskUpdater(event_queue, context.task_id, context.context_id).cancel())
 
+# serve our Agent Card at /.well-known/agent-card.json
 async def agent_card(request):
     return JSONResponse(MessageToDict(CARD))
 

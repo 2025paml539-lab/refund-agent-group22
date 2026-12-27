@@ -50,6 +50,7 @@ def _stem(w):
             return w[: -len(suf)]
     return w
 
+# lower-case words without stop words, stemmed, for BM25
 def tokens(text):
     words = re.findall(r"[a-z]+", text.lower())
     return [_stem(w) for w in words if len(w) > 1 and w not in STOP]
@@ -105,6 +106,7 @@ def rewrite(question, attempt, intent=None, llm_rewrite=None):
         return llm_rewrite(question)
     return question
 
+# BM25 search in the chosen sources and keep only hits that pass the grade
 def _search(query, sources, policy_id):
     q_tok = set(tokens(query))
     hits = []

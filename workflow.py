@@ -35,6 +35,7 @@ OUTCOME_TEXT = {
 }
 _llm = None
 
+# create the LLM once (qwen3 or the keyword LLM) and reuse it
 def llm():
     global _llm
     if _llm is None:
@@ -65,14 +66,17 @@ def step(state, name, **data):
     audit.log(state["case_id"], name, **data)
     return state.get("trace", []) + [{"step": name, **data}]
 
+# small helper that builds a decision dict; escalations cite FAQ-2
 def D(decision, amount, reason, section=None, **extra):
     if decision == "escalate" and not section:
         section = "FAQ-2"  # hand-over to the support team
     return {"decision": decision, "amount": amount, "reason": reason, "section": section, **extra}
 
+# number of days from date a to date b
 def days_between(a, b):
     return (date.fromisoformat(str(b)) - date.fromisoformat(str(a))).days
 
+# date plus some months (used for the warranty end date)
 def add_months(day, months):
     d = date.fromisoformat(str(day))
     m = d.month - 1 + months
@@ -138,10 +142,12 @@ def input_check(state):
         upd["decision"] = D("escalate", 0, "the customer asked for a human agent", "FAQ-2")
     return upd
 
+# node: LLM finds the intent and the order id
 def understand_llm(state):
     u = llm().understand(state["text"])
     return {"intent": u["intent"], "order_id": u["order_id"], "trace": step(state, "llm_understand", **u)}
 
+# node: get the order through the MCP order server; not found ends the case
 def mcp_order(state):
     o = tools.get_order(state["order_id"], state["customer_id"])
     upd = {"order": o, "trace": step(state, "mcp_get_order", order_id=state["order_id"], result=o)}
@@ -149,6 +155,7 @@ def mcp_order(state):
         upd["decision"] = D("blocked", 0, "we could not find this order on your account")
     return upd
 
+# node: ask the A2A logistics agent for delivery status and proof
 def a2a_logistics(state):
     try:
         d = tools.delivery_status(state["order_id"])
@@ -156,6 +163,7 @@ def a2a_logistics(state):
         d = {"status": "unknown", "proof": "none", "error": f"{type(e).__name__}: {e}"}
     return {"delivery": d, "trace": step(state, "a2a_delivery_status", result=d)}
 
+# node: agentic RAG for the policy, then the retrieval guard
 def rag_retrieve(state):
     o = state["order"]
     r = rag.retrieve(state["text"], o["region"], o["order_date"], intent=state.get("intent"))
@@ -166,6 +174,7 @@ def rag_retrieve(state):
             "trace": step(state, "rag_retrieve", hits=keep["hit_ids"], policy=(r["policy"] or {}).get("doc_id"),
                           tries=len(r["queries_tried"]), guard=rg)}
 
+# node: plain-code decision from the retrieved policy (the LLM does not decide)
 def decide_rule(state):
     r = state["rag"]
     dec = decide(state["intent"], state["order"], state["delivery"], r["policy"])
@@ -188,6 +197,7 @@ def decide_rule(state):
     upd["trace"] = trace
     return upd
 
+# node: refunds above Rs 2,000 stop here (interrupt) until a supervisor answers
 def human_approval(state):
     dec = state["decision"]
     answer = interrupt({"type": "refund_approval", "case_id": state["case_id"], "order_id": state["order_id"],
@@ -200,6 +210,7 @@ def human_approval(state):
     return {"approval": appr, "trace": step(state, "human_approval", **appr),
             "decision": {**dec, "decision": "reject", "reason": "a supervisor did not approve this refund above Rs 2,000"}}
 
+# node: tool guard, then create_refund with the same key, at most 3 tries
 def pay_refund(state):
     dec, o = state["decision"], state["order"]
     appr_id = (state.get("approval") or {}).get("approval_id", "")
@@ -229,12 +240,14 @@ def pay_refund(state):
     return {"trace": trace, "decision": {**dec, "reason": reason},
             "refund": {**rf, "created": bool(res.get("created")), "status": status, "tries": tries}}
 
+# turn the decision and refund status into the final outcome word
 def outcome_of(state):
     d = (state.get("decision") or {}).get("decision", "escalate")
     if d == "refund":
         return (state.get("refund") or {}).get("status", "pending_approval")
     return {"reject": "rejected", "escalate": "escalated"}.get(d, d)
 
+# node: LLM writes the reply with citations, output guard checks it, template if it fails
 def write_reply(state):
     dec = state.get("decision") or D("escalate", 0, "no decision was made")
     outcome = outcome_of(state)
@@ -271,9 +284,11 @@ def write_reply(state):
 def after_input(s):
     return "write_reply" if s.get("decision") else "understand_llm"
 
+# branch: stop if the order was not found, else ask logistics
 def after_order(s):
     return "write_reply" if s.get("decision") else "a2a_logistics"
 
+# branch: reply, pay directly, or go to human approval above Rs 2,000
 def after_decide(s):
     d = s["decision"]
     if s.get("refund"):  # already refunded earlier
@@ -282,9 +297,11 @@ def after_decide(s):
         return "write_reply"
     return "human_approval" if d.get("needs_approval") else "pay_refund"
 
+# branch: pay if approved, else reply with the rejection
 def after_approval(s):
     return "pay_refund" if (s.get("approval") or {}).get("approved") else "write_reply"
 
+# build the LangGraph graph with its nodes, branches and a checkpointer
 def build():
     b = StateGraph(State)
     for fn in (input_check, understand_llm, mcp_order, a2a_logistics, rag_retrieve, decide_rule,
@@ -304,6 +321,7 @@ def build():
 
 GRAPH = build()
 
+# short result dict of one case (used by evaluate.py, demo.py and app.py)
 def summary(s):
     d, rf = s.get("decision") or {}, s.get("refund") or {}
     return {"case_id": s.get("case_id"), "outcome": outcome_of(s), "decision": d.get("decision"),

@@ -25,6 +25,7 @@ WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHin
 
 mcp = MCPServer("payment-server")
 
+# open the SQLite ledger; UNIQUE order_id and UNIQUE idempotency_key stop double refunds
 def connect():
     DB.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB, timeout=30, isolation_level=None)

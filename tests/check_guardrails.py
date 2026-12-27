@@ -6,6 +6,7 @@ os.environ["AUDIT_LOG"] = str(Path(tempfile.mkdtemp()) / "audit.jsonl")
 import guardrails as g, audit, rag
 
 checks = []
+# compare one guardrail result with the expected one and log it
 def check(name, got, want):
     ok = got == want
     checks.append(ok)

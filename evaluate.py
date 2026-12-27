@@ -25,6 +25,7 @@ args = ap.parse_args()
 OUT = BASE / "runtime" / "TEST_RESULTS_fake.json" if args.fake else BASE / "TEST_RESULTS.json"
 EVAL = BASE / "runtime" / ("eval_fake" if args.fake else "eval")
 
+# print the summary block (accuracy, limit, duplicates, citations)
 def print_summary(data):
     s = data["summary"]
     print("\n================ SUMMARY ================")
@@ -59,6 +60,7 @@ cases = json.loads((BASE / "cases.json").read_text())
 llm_name = workflow.llm().name
 results = []
 
+# write TEST_RESULTS.json after every case so a cut-off lab session loses nothing
 def save(summary=None):
     OUT.write_text(json.dumps({"summary": summary, "cases": results}, indent=2, ensure_ascii=False))
 

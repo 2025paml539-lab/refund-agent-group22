@@ -3,6 +3,7 @@ import asyncio, json, sys
 from mcp import StdioServerParameters
 from mcp.client.client import Client
 
+# list the order server tools and try own / other customer's orders
 async def main():
     params = StdioServerParameters(command=sys.executable, args=["orders_server.py"])
     async with Client(params) as c:

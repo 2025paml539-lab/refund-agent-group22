@@ -8,10 +8,12 @@ DB = Path("runtime/ledger.db")
 PARAMS = StdioServerParameters(command=sys.executable, args=["payments_server.py"])
 results = []
 
+# record and print one PASS / FAIL line
 def check(name, ok):
     results.append(ok)
     print(("PASS " if ok else "FAIL ") + name)
 
+# call create_refund through MCP and return its JSON result
 async def call(c, **args):
     res = await c.call_tool("create_refund", args)
     if res.is_error:
@@ -22,6 +24,7 @@ async def one_shot(**args):  # a separate client + server process, used for the 
     async with Client(PARAMS) as c:
         return await call(c, **args)
 
+# must-pass test: retries, repeats, parallel calls and a timeout give one refund
 async def main():
     DB.unlink(missing_ok=True)
     async with Client(PARAMS) as c:

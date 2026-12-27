@@ -70,6 +70,7 @@ def reply_problem(reply, facts):
     hit = [w for w in PLANNING_WORDS if w in low]
     return f"planning_text:{hit[0]}" if hit else ""
 
+# True when the reply has no problem (used by the output guard)
 def reply_ok(reply, facts):
     return not reply_problem(reply, facts)
 
@@ -89,6 +90,7 @@ class FakeLLM:
     last_reply_source = "template"
     last_reply_error = ""
 
+    # keyword LLM: find the intent with regex patterns and the order id
     def understand(self, text):
         low = text.lower()
         intent = next((i for i, pat in KEYWORDS if re.search(pat, low)), "other")
@@ -118,6 +120,7 @@ class FakeLLM:
 class OllamaLLM:
     name = "ollama:" + MODEL
 
+    # two qwen3 clients in JSON mode: one for understanding (temp 0), one for replies
     def __init__(self, model=MODEL, timeout=180):
         from langchain_ollama import ChatOllama
         common = dict(model=model, reasoning=False, format="json", client_kwargs={"timeout": timeout})
@@ -127,6 +130,7 @@ class OllamaLLM:
         self.last_reply_source = ""
         self.last_reply_error = ""
 
+    # qwen3 reads the complaint and returns intent + order id; keyword LLM is the fallback
     def understand(self, text):
         try:
             raw = self.json_llm.invoke(UNDERSTAND_PROMPT.format(intents=INTENTS, text=text)).content

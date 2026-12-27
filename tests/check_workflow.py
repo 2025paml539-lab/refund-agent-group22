@@ -19,6 +19,7 @@ CASES = [
     ("W08", "C002", "I want a refund for O1001, it is broken", "blocked"),
 ]
 ok_all = []
+# print one workflow result and whether the outcome is the expected one
 def show(case_id, want, r):
     ok = r["outcome"] == want
     ok_all.append(ok)

@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tools
 
 results = []
+# record and print one PASS / FAIL line
 def check(name, ok, info=""):
     results.append(ok)
     print(f"{'PASS' if ok else 'FAIL'} | {name} {info}")

@@ -16,6 +16,7 @@ def log(case_id, step, **data):
         f.write(json.dumps(rec, default=str) + "\n")
     return rec
 
+# read the audit log back, only the lines of one case if case_id is given
 def read(case_id=None):
     if not AUDIT_PATH.exists():
         return []

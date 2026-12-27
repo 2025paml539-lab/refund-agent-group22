@@ -7,10 +7,12 @@ from a2a.client import ClientConfig, create_client
 
 URL = "http://127.0.0.1:8765"
 
+# build the A2A message that asks for one order's delivery status
 def ask(order_id):
     return T.SendMessageRequest(message=T.Message(
         message_id=uuid.uuid4().hex, role=T.Role.ROLE_USER, parts=[T.Part(text=f"delivery status for {order_id}")]))
 
+# read the Agent Card, then send tasks for a few orders and print the answers
 async def main():
     card = httpx.get(URL + "/.well-known/agent-card.json").json()
     print("agent card:", card["name"], "| skills:", [s["id"] for s in card["skills"]],
