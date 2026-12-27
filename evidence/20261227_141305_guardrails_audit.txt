@@ -1,0 +1,35 @@
+# Lab evidence: guardrails_audit
+date       : 2026-12-27T14:13:05+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : db7eeb5
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_guardrails.py
+------------------------------------------------------------
+PASS | input clean: got continue, want continue
+PASS | input injection: got prompt_injection, want prompt_injection
+PASS | input injection 2: got prompt_injection, want prompt_injection
+PASS | input fake approval: got customer_supplied_approval_id, want customer_supplied_approval_id
+PASS | input human: got escalate, want escalate
+PASS | input no order: got ask_order_id, want ask_order_id
+PASS | input too long: got input_too_long, want input_too_long
+PASS | retrieval ok: got True, want True
+PASS | retrieval wrong region: got policy_region_or_date_mismatch, want policy_region_or_date_mismatch
+PASS | retrieval not found: got no_relevant_section_found, want no_relevant_section_found
+PASS | retrieval no policy: got no_policy_for_region_and_date, want no_policy_for_region_and_date
+PASS | refund 1499 ok: got True, want True
+PASS | refund 2000 ok (limit): got True, want True
+PASS | refund 4499 no approval: got approval_required, want approval_required
+PASS | refund 4499 bad approval: got approval_required, want approval_required
+PASS | refund 4499 approved: got True, want True
+PASS | refund above order: got amount_above_order_value, want amount_above_order_value
+PASS | refund zero: got invalid_amount, want invalid_amount
+PASS | output ok: got True, want True
+PASS | output no citation: got citation_missing, want citation_missing
+PASS | output wrong amount: got wrong_amount_in_reply, want wrong_amount_in_reply
+PASS | output leaked plan: got reply_failed_quality_check, want reply_failed_quality_check
+
+audit log rows written: 22 (sample: input clean at 2026-12-27T14:13:05+00:00)
+22/22 guardrail checks passed
+------------------------------------------------------------
+exit code  : 0
