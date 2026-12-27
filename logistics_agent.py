@@ -2,7 +2,7 @@
 
 Skill "delivery_status": given an order id, returns the delivery status and the proof of delivery
 (signature / photo / none) as a data artifact on the task.
-Run:  python logistics_agent.py     -> http://127.0.0.1:9100 , card at /.well-known/agent-card.json
+Run:  python logistics_agent.py     -> http://127.0.0.1:8765 , card at /.well-known/agent-card.json
 """
 import inspect, json, re
 from pathlib import Path
@@ -20,7 +20,7 @@ from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.routes import create_rest_routes
 from a2a.server.tasks import InMemoryTaskStore, TaskUpdater
 
-HOST, PORT = "127.0.0.1", 9100
+HOST, PORT = "127.0.0.1", 8765
 URL = f"http://{HOST}:{PORT}"
 DELIVERIES = {d["order_id"]: d for d in json.loads((Path(__file__).resolve().parent / "data" / "deliveries.json").read_text())}
 

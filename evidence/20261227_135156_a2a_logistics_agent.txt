@@ -1,0 +1,35 @@
+# Lab evidence: a2a_logistics_agent
+date       : 2026-12-27T13:51:56+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 9edecd5
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_logistics_agent.py
+------------------------------------------------------------
+agent card: logistics-partner-agent | skills: ['delivery_status'] | interface: HTTP+JSON
+Traceback (most recent call last):
+  File "/home/s2025paml539/workspace/refund-agent-group22/tests/check_logistics_agent.py", line 34, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/s2025paml539/workspace/refund-agent-group22/tests/check_logistics_agent.py", line 18, in main
+    client = await create_client(URL) if asyncio.iscoroutinefunction(create_client) else create_client(URL)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/s2025paml539/workspace/refund-agent-group22/.venv/lib/python3.12/site-packages/a2a/client/client_factory.py", line 438, in create_client
+    return await factory.create_from_url(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/s2025paml539/workspace/refund-agent-group22/.venv/lib/python3.12/site-packages/a2a/client/client_factory.py", line 331, in create_from_url
+    return self.create(card, interceptors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/s2025paml539/workspace/refund-agent-group22/.venv/lib/python3.12/site-packages/a2a/client/client_factory.py", line 384, in create
+    raise ValueError('no compatible transports found.')
+ValueError: no compatible transports found.
+------------------------------------------------------------
+exit code  : 1

@@ -5,7 +5,7 @@ from google.protobuf.json_format import MessageToDict
 import a2a.types as T
 from a2a.client import create_client
 
-URL = "http://127.0.0.1:9100"
+URL = "http://127.0.0.1:8765"
 
 def ask(order_id):
     return T.SendMessageRequest(message=T.Message(
