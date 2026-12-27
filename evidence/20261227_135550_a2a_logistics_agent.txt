@@ -1,0 +1,15 @@
+# Lab evidence: a2a_logistics_agent
+date       : 2026-12-27T13:55:50+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 283e65e
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_logistics_agent.py
+------------------------------------------------------------
+agent card: logistics-partner-agent | skills: ['delivery_status'] | interface: HTTP+JSON
+O1006: task b3944f66 state=TASK_STATE_COMPLETED -> {'order_id': 'O1006', 'status': 'in_transit', 'proof': 'none', 'expected_on': '2026-12-24', 'delivered_on': None}
+O1008: task 65f34dff state=TASK_STATE_COMPLETED -> {'order_id': 'O1008', 'status': 'lost', 'proof': 'none', 'delivered_on': None}
+O1001: task 36f01a5f state=TASK_STATE_COMPLETED -> {'order_id': 'O1001', 'status': 'delivered', 'proof': 'photo', 'delivered_on': '2026-12-18'}
+O9999: task 9840fb4a state=TASK_STATE_COMPLETED -> {'order_id': 'O9999', 'status': 'unknown', 'proof': 'none', 'error': 'no delivery record for this order'}
+------------------------------------------------------------
+exit code  : 0

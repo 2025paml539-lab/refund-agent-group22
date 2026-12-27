@@ -3,7 +3,7 @@ import asyncio, subprocess, sys, time, uuid
 import httpx
 from google.protobuf.json_format import MessageToDict
 import a2a.types as T
-from a2a.client import create_client
+from a2a.client import ClientConfig, create_client
 
 URL = "http://127.0.0.1:8765"
 
@@ -15,7 +15,8 @@ async def main():
     card = httpx.get(URL + "/.well-known/agent-card.json").json()
     print("agent card:", card["name"], "| skills:", [s["id"] for s in card["skills"]],
           "| interface:", card["supportedInterfaces"][0]["protocolBinding"])
-    client = await create_client(URL) if asyncio.iscoroutinefunction(create_client) else create_client(URL)
+    config = ClientConfig(streaming=False, supported_protocol_bindings=['HTTP+JSON'])
+    client = await create_client(URL, client_config=config)
     for oid in ["O1006", "O1008", "O1001", "O9999"]:
         task = None
         async for resp in client.send_message(ask(oid)):
