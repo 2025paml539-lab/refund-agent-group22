@@ -1,0 +1,14 @@
+a2a-sdk==1.4.1
+httpx==0.29.0
+langchain-core==1.9.7
+langchain-ollama==1.2.0
+langgraph==1.2.14
+mcp==2.4.1
+mss==10.2.0
+pandas==3.1.2
+pydantic==2.14.4
+PyYAML==6.0.1
+rank-bm25==0.2.2
+starlette==1.11.2
+streamlit==1.69.0
+uvicorn==0.58.0

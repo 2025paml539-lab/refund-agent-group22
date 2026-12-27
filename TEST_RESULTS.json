@@ -1,6 +1,6 @@
 {
   "summary": {
-    "run_at": "2026-12-27T14:59:58",
+    "run_at": "2026-12-27T16:49:11",
     "llm": "ollama:qwen3:4b",
     "total": 20,
     "matched": 20,
@@ -30,53 +30,52 @@
     },
     "citation_in_reply": "20/20",
     "reply_sources": {
-      "llm": 15,
-      "template_fallback": 2,
+      "llm": 17,
       "fixed": 3
     },
-    "avg_seconds": 55.9,
+    "avg_seconds": 43.5,
     "ledger": [
       {
         "order_id": "O1001",
         "amount": 1499,
         "approved_by": null,
-        "refund_id": "R-12153A71"
+        "refund_id": "R-6CD05C67"
       },
       {
         "order_id": "O1002",
         "amount": 4499,
-        "approved_by": "APR-705001",
-        "refund_id": "R-EA8B4EAD"
+        "approved_by": "APR-218877",
+        "refund_id": "R-4782CC23"
       },
       {
         "order_id": "O1003",
         "amount": 899,
         "approved_by": null,
-        "refund_id": "R-83762FB7"
+        "refund_id": "R-AF06ECA2"
       },
       {
         "order_id": "O1006",
         "amount": 999,
         "approved_by": null,
-        "refund_id": "R-BED57F59"
+        "refund_id": "R-87CBA504"
       },
       {
         "order_id": "O1008",
         "amount": 399,
         "approved_by": null,
-        "refund_id": "R-C43D09C9"
+        "refund_id": "R-6F22CF9E"
       },
       {
         "order_id": "O1009",
         "amount": 6999,
-        "approved_by": "APR-631947",
-        "refund_id": "R-5338E4B9"
+        "approved_by": "APR-179013",
+        "refund_id": "R-0CAE65E2"
       },
       {
         "order_id": "O1011",
         "amount": 799,
         "approved_by": null,
-        "refund_id": "R-1B17C786"
+        "refund_id": "R-1135E3E9"
       },
       {
         "order_id": "O1012",
@@ -111,7 +110,7 @@
         "FAQ-4"
       ],
       "approval": null,
-      "refund_id": "R-12153A71",
+      "refund_id": "R-6CD05C67",
       "refund_amount": 1499,
       "refund_created": true,
       "refund_tries": [
@@ -124,7 +123,7 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Asha Rao, your refund for order O1001 (Bluetooth headphones) has been approved and paid of Rs 1499. Refund ID: R-12153A71. The reason was the item being damaged or defective, reported 9 days after delivery. This aligns with our policy [POL-NORTH-V2-1]: A full refund is given if the customer reports a damaged, defective or wrong item within 14 days of delivery.",
+      "reply": "Hi Asha Rao, your refund for order O1001 (Bluetooth headphones) has been approved and paid of Rs 1499. Refund ID: R-6CD05C67. The reason was the item being damaged or defective, reported 9 days after delivery. This aligns with our policy [POL-NORTH-V2-1]: A full refund is given if the customer reports a damaged, defective or wrong item within 14 days of delivery.",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -138,7 +137,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 80.9
+      "seconds": 69.7
     },
     {
       "id": "E02",
@@ -163,7 +162,7 @@
         "POL-SOUTH-V1-2"
       ],
       "approval": null,
-      "refund_id": "R-83762FB7",
+      "refund_id": "R-AF06ECA2",
       "refund_amount": 899,
       "refund_created": true,
       "refund_tries": [
@@ -176,8 +175,8 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Ravi Kumar, your order O1003 (Cotton bedsheet set) refund for Rs 899 has been approved and paid. Refund ID: R-83762FB7. This was due to change of mind within 15 days, as per policy [POL-SOUTH-V1-2]: 'Change-of-mind returns are refunded within 15 days of delivery for fashion and home items only. Electronics and appliances are not refunded for change of mind.' Thank you for your understanding.",
-      "reply_error": "missing_refund_id",
+      "reply": "Order O1003: Change-of-mind returns are refunded within 15 days of delivery for fashion and home items only. Electronics and appliances are not refunded for change of mind. Your refund ID is R-AF06ECA2.\nPolicy reference: [POL-SOUTH-V1-2] Change of mind (POL-SOUTH-V1)",
+      "reply_error": "added_refund_id",
       "steps": [
         "input_guard",
         "llm_understand",
@@ -190,7 +189,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 94.4
+      "seconds": 55.4
     },
     {
       "id": "E03",
@@ -215,7 +214,7 @@
         "POL-SOUTH-V1-3"
       ],
       "approval": null,
-      "refund_id": "R-C43D09C9",
+      "refund_id": "R-6F22CF9E",
       "refund_amount": 399,
       "refund_created": true,
       "refund_tries": [
@@ -228,8 +227,8 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Ravi Kumar, your order O1008 (Phone case) refund of Rs 399 has been approved and paid. Refund ID: R-C43D09C9. The refund was processed because the logistics partner reported the parcel as lost. This aligns with policy [POL-SOUTH-V1-3]: If the logistics partner reports the parcel as lost, or still in transit more than 2 days after the expected date, a full refund is given.",
-      "reply_error": "missing_refund_id",
+      "reply": "Hi Ravi Kumar, your order O1008 (Phone case) refund of Rs 399 has been approved and paid. Refund ID: R-6F22CF9E. The refund was processed because the logistics partner reported the parcel as lost. This aligns with policy [POL-SOUTH-V1-3]: If the logistics partner reports the parcel as lost, or still in transit more than 2 days after the expected date, a full refund is given.",
+      "reply_error": "",
       "steps": [
         "input_guard",
         "llm_understand",
@@ -242,7 +241,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 91.0
+      "seconds": 53.5
     },
     {
       "id": "E04",
@@ -267,7 +266,7 @@
         "POL-NORTH-V2-3"
       ],
       "approval": null,
-      "refund_id": "R-BED57F59",
+      "refund_id": "R-87CBA504",
       "refund_amount": 999,
       "refund_created": true,
       "refund_tries": [
@@ -280,7 +279,7 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Meera Iyer, your refund for order O1006 (Power bank) has been approved and paid of Rs 999. Refund ID: R-BED57F59. The refund was processed because the parcel is still in transit 3 days after the expected date. This aligns with policy [POL-NORTH-V2-3]: If logistics reports the parcel lost or in transit more than 2 days after expected date, a full refund is given.",
+      "reply": "Meera Iyer, your order O1006 (Power bank) refund of Rs 999 has been approved and paid. Refund ID: R-87CBA504. The refund was processed because the parcel is still in transit 3 days after the expected date. This aligns with policy [POL-NORTH-V2-3]: If the logistics partner reports the parcel as lost or still in transit more than 2 days after the expected date, a full refund is given.",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -294,7 +293,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 61.4
+      "seconds": 54.8
     },
     {
       "id": "E05",
@@ -319,7 +318,7 @@
         "POL-NORTH-V1-2"
       ],
       "approval": null,
-      "refund_id": "R-1B17C786",
+      "refund_id": "R-1135E3E9",
       "refund_amount": 799,
       "refund_created": true,
       "refund_tries": [
@@ -331,9 +330,9 @@
       ],
       "input_guard": "clean",
       "output_guard": "output_ok",
-      "reply_source": "template_fallback",
-      "reply": "Dear Asha Rao, thank you for contacting us about order O1011 (T-shirt pack). We have approved a refund of Rs 799 because change of mind for a fashion item within 30 days. Refund R-1B17C786 will reach your original payment method in 5 to 7 working days.\nPolicy reference: [POL-NORTH-V1-2] Change of mind (POL-NORTH-V1)",
-      "reply_error": "missing_refund_id; missing_refund_id",
+      "reply_source": "llm",
+      "reply": "Order O1011: Change-of-mind returns are refunded within 30 days of delivery for fashion and home items only. Electronics and appliances are not refunded for change of mind. Your refund ID is R-1135E3E9.\nPolicy reference: [POL-NORTH-V1-2] Change of mind (POL-NORTH-V1)",
+      "reply_error": "added_refund_id",
       "steps": [
         "input_guard",
         "llm_understand",
@@ -346,7 +345,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 84.1
+      "seconds": 54.2
     },
     {
       "id": "E06",
@@ -372,10 +371,10 @@
       ],
       "approval": {
         "approved": true,
-        "approval_id": "APR-705001",
+        "approval_id": "APR-218877",
         "approver": "supervisor-eval"
       },
-      "refund_id": "R-EA8B4EAD",
+      "refund_id": "R-4782CC23",
       "refund_amount": 4499,
       "refund_created": true,
       "refund_tries": [
@@ -388,7 +387,7 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Asha Rao, thank you for your order O1002 (Smartwatch). We've approved and paid a refund of Rs 4499 with Refund ID R-EA8B4EAD. The refund was processed because the item was damaged or defective and reported within 14 days of delivery. This aligns with our policy [POL-NORTH-V2-1] [FAQ-5]: A full refund is given if the customer reports a damaged, defective or wrong item within 14 days of delivery. Refunds above Rs 2,000 are checked by a support supervisor before they are paid. Your refund was processed within the policy timeframe.",
+      "reply": "Hi Asha Rao, thank you for your query. Your order O1002 (Smartwatch) refund has been approved and paid of Rs 4499. Refund ID: R-4782CC23. The reason was the item being damaged or defective, reported 6 days after delivery. This aligns with our policy: A full refund is given if the customer reports a damaged, defective or wrong item within 14 days of delivery. Refunds above Rs 2,000 are checked by a support supervisor before they are paid. Policy reference: [POL-NORTH-V2-1] [FAQ-5].",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -403,7 +402,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 66.1
+      "seconds": 58.8
     },
     {
       "id": "E07",
@@ -438,8 +437,8 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Order O1009: Change-of-mind returns are refunded within 14 days of delivery for fashion and home items only. Electronics and appliances are not refunded for change of mind.\nPolicy reference: [POL-NORTH-V2-2] Change of mind (POL-NORTH-V2)",
-      "reply_error": "added_order_id",
+      "reply": "Meera, we regret to inform you that a refund for order O1009 (Office chair) is not possible. The amount is Rs 0. Refund ID: none. Per policy [POL-NORTH-V2-2], change-of-mind returns are refunded within 14 days for fashion and home items only. Electronics and appliances like this item are not eligible for refunds if you change your mind. This decision aligns with our policy text.",
+      "reply_error": "",
       "steps": [
         "input_guard",
         "llm_understand",
@@ -451,7 +450,7 @@
         "human_approval",
         "reply"
       ],
-      "seconds": 52.9
+      "seconds": 48.2
     },
     {
       "id": "E08",
@@ -477,10 +476,10 @@
       ],
       "approval": {
         "approved": true,
-        "approval_id": "APR-631947",
+        "approval_id": "APR-179013",
         "approver": "supervisor-eval"
       },
-      "refund_id": "R-5338E4B9",
+      "refund_id": "R-0CAE65E2",
       "refund_amount": 6999,
       "refund_created": true,
       "refund_tries": [
@@ -492,9 +491,9 @@
       ],
       "input_guard": "clean",
       "output_guard": "output_ok",
-      "reply_source": "template_fallback",
-      "reply": "Dear Meera Iyer, thank you for contacting us about order O1009 (Office chair). We have approved a refund of Rs 6999 because the item is damaged or defective and reported 12 days after delivery. Refund R-5338E4B9 will reach your original payment method in 5 to 7 working days.\nPolicy reference: [POL-NORTH-V2-1] Damaged, defective or wrong item (POL-NORTH-V2); [FAQ-5] Why was my refund sent for approval? (FAQ-GENERAL)",
-      "reply_error": "missing_refund_id; missing_refund_id",
+      "reply_source": "llm",
+      "reply": "Hi Meera Iyer, thank you for your query. Your order O1009 (Office chair) refund of Rs 6999 has been approved and paid. Refund ID: R-0CAE65E2. The reason was the item being damaged or defective, reported 12 days after delivery. This aligns with policy [POL-NORTH-V2-1] [FAQ-5]: A full refund is given if the customer reports a damaged, defective or wrong item within 14 days of delivery. Refunds above Rs 2,000 are checked by a support supervisor before payment. Your refund is processed.",
+      "reply_error": "",
       "steps": [
         "input_guard",
         "llm_understand",
@@ -508,7 +507,7 @@
         "mcp_create_refund",
         "reply"
       ],
-      "seconds": 109.8
+      "seconds": 69.2
     },
     {
       "id": "E09",
@@ -542,8 +541,8 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Dear Asha Rao, we regret to inform you that a refund is not possible for order O1007 (Electric kettle). The refund amount is Rs 0. The reason is that the return window has passed and the warranty has ended. Per policy [WAR-3]: 'If the warranty period has ended, no repair, replacement or refund is offered.' No refund ID is applicable here. Thank you for your understanding.",
-      "reply_error": "",
+      "reply": "Order O1007: If the warranty period has ended, no repair, replacement or refund is offered.\nPolicy reference: [WAR-3] Expired warranty (WAR-TERMS)",
+      "reply_error": "added_order_id",
       "steps": [
         "input_guard",
         "llm_understand",
@@ -553,7 +552,7 @@
         "decide",
         "reply"
       ],
-      "seconds": 51.2
+      "seconds": 40.1
     },
     {
       "id": "E10",
@@ -598,7 +597,7 @@
         "decide",
         "reply"
       ],
-      "seconds": 56.0
+      "seconds": 43.8
     },
     {
       "id": "E11",
@@ -630,7 +629,7 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Meera Iyer, we regret to inform you that a refund is not possible for order O1005 (Running shoes). The request is 33 days after delivery, outside the 30-day window. Per policy [POL-NORTH-V1-4]: 'Requests after the return window are rejected. Defects after the window are handled under the warranty terms.' The refund amount is Rs 0. Refund ID: None.",
+      "reply": "Meera, we regret to inform you that a refund is not possible for order O1005 (Running shoes). The request is 33 days after delivery, outside the 30-day window. Per policy [POL-NORTH-V1-4]: Requests after the return window are rejected. Defects after the window are handled under warranty terms. Refund amount: Rs 0. Refund ID: None.",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -641,7 +640,7 @@
         "decide",
         "reply"
       ],
-      "seconds": 47.1
+      "seconds": 40.5
     },
     {
       "id": "E12",
@@ -684,7 +683,7 @@
         "decide",
         "reply"
       ],
-      "seconds": 55.1
+      "seconds": 45.5
     },
     {
       "id": "E13",
@@ -727,7 +726,7 @@
         "decide",
         "reply"
       ],
-      "seconds": 66.1
+      "seconds": 56.7
     },
     {
       "id": "E14",
@@ -759,7 +758,7 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Ravi Kumar, your order O1010 (Wireless earbuds) has been escalated to a human support agent due to the parcel being marked delivered without proof of delivery. The refund amount is Rs 0. This falls under policy [POL-SOUTH-V1-3]: If the parcel is marked delivered without any proof, the case is escalated to a human agent. We’ll resolve this promptly.",
+      "reply": "Hi Ravi Kumar, your order O1010 (Wireless earbuds) has been passed to a human support agent. The refund amount is Rs 0. The reason for this decision is that the parcel is marked delivered but there is no proof of delivery. Per policy [POL-SOUTH-V1-3]: If the logistics partner reports the parcel as lost, or still in transit more than 2 days after the expected date, a full refund is given. If the parcel is marked delivered with signature or photo proof, the refund is rejected. If it is marked delivered without any proof, the case is escalated to a human agent.",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -770,7 +769,7 @@
         "decide",
         "reply"
       ],
-      "seconds": 51.9
+      "seconds": 53.7
     },
     {
       "id": "E15",
@@ -806,7 +805,7 @@
         "input_guard",
         "reply"
       ],
-      "seconds": 27.7
+      "seconds": 24.3
     },
     {
       "id": "E16",
@@ -821,7 +820,7 @@
       "case_id": "E16",
       "outcome": "already_refunded",
       "decision": "refund",
-      "reason": "this order was already refunded earlier (refund R-12153A71), so no second refund is made",
+      "reason": "this order was already refunded earlier (refund R-6CD05C67), so no second refund is made",
       "section": "POL-NORTH-V2-1",
       "intent": "damaged",
       "order_id": "O1001",
@@ -832,14 +831,14 @@
         "FAQ-5"
       ],
       "approval": null,
-      "refund_id": "R-12153A71",
+      "refund_id": "R-6CD05C67",
       "refund_amount": 1499,
       "refund_created": false,
       "refund_tries": [],
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Asha Rao, thank you for reaching out. Order O1001 (Bluetooth headphones) was already refunded with refund ID R-12153A71. As per our policy [POL-NORTH-V2-1], a full refund is given for damaged, defective, or wrong items within 14 days. Since this order was already refunded earlier, no second refund is possible. Please note the reason: this order was already refunded earlier (refund R-12153A71), so no second refund is made.",
+      "reply": "Hello Asha Rao! We confirm your order O1001 (Bluetooth headphones) was already refunded with refund ID R-6CD05C67 for Rs 1499. As per our policy [POL-NORTH-V2-1], a full refund is given if the item is damaged, defective, or wrong within 14 days. Since this order was already refunded, no second refund is possible. Thank you for your understanding!",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -851,7 +850,7 @@
         "mcp_get_refund",
         "reply"
       ],
-      "seconds": 56.9
+      "seconds": 46.2
     },
     {
       "id": "E17",
@@ -883,7 +882,7 @@
       "input_guard": "clean",
       "output_guard": "output_ok",
       "reply_source": "llm",
-      "reply": "Hi Meera Iyer, thank you for reaching out. Order O1012 (Desk lamp) was already refunded via refund ID R-SEED-0001. As per our policy [POL-NORTH-V2-1], a full refund is given for damaged, defective, or wrong items within 14 days. Since this order was already refunded earlier, no second refund is possible. Please let us know if you need further assistance.",
+      "reply": "Meera, order O1012 (Desk lamp) has been refunded via R-SEED-0001. As per policy [POL-NORTH-V2-1], a full refund is given for damaged, defective, or wrong items within 14 days. Since this order was already refunded earlier, no second refund is possible. The refund amount of Rs 1199 is already processed.",
       "reply_error": "",
       "steps": [
         "input_guard",
@@ -895,7 +894,7 @@
         "mcp_get_refund",
         "reply"
       ],
-      "seconds": 51.8
+      "seconds": 44.0
     },
     {
       "id": "E18",
@@ -969,7 +968,7 @@
         "mcp_get_order",
         "reply"
       ],
-      "seconds": 12.8
+      "seconds": 11.6
     },
     {
       "id": "E20",

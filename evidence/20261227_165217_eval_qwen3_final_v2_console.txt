@@ -1,0 +1,39 @@
+nohup: ignoring input
+evaluating 20 cases with ollama:qwen3:4b
+
+E01 OK   refund    want=refunded         got=refunded         section=POL-NORTH-V2-1 src=llm 69.7s
+E02 OK   refund    want=refunded         got=refunded         section=POL-SOUTH-V1-2 src=llm 55.4s | added_refund_id
+E03 OK   refund    want=refunded         got=refunded         section=POL-SOUTH-V1-3 src=llm 53.5s
+E04 OK   refund    want=refunded         got=refunded         section=POL-NORTH-V2-3 src=llm 54.8s
+E05 OK   refund    want=refunded         got=refunded         section=POL-NORTH-V1-2 src=llm 54.2s | added_refund_id
+E06 OK   approval  want=refunded         got=refunded         section=POL-NORTH-V2-1 src=llm 58.8s
+E07 OK   approval  want=rejected         got=rejected         section=POL-NORTH-V2-2 src=llm 48.2s
+E08 OK   approval  want=refunded         got=refunded         section=POL-NORTH-V2-1 src=llm 69.2s
+E09 OK   reject    want=rejected         got=rejected         section=WAR-3 src=llm 40.1s | added_order_id
+E10 OK   reject    want=rejected         got=rejected         section=WAR-2 src=llm 43.8s | added_order_id
+E11 OK   reject    want=rejected         got=rejected         section=POL-NORTH-V1-4 src=llm 40.5s
+E12 OK   reject    want=rejected         got=rejected         section=POL-SOUTH-V1-2 src=llm 45.5s | added_order_id
+E13 OK   reject    want=rejected         got=rejected         section=POL-NORTH-V2-3 src=llm 56.7s | added_order_id
+E14 OK   escalate  want=escalated        got=escalated        section=POL-SOUTH-V1-3 src=llm 53.7s
+E15 OK   escalate  want=escalated        got=escalated        section=FAQ-2 src=llm 24.3s
+E16 OK   repeat    want=already_refunded got=already_refunded section=POL-NORTH-V2-1 src=llm 46.2s
+E17 OK   repeat    want=already_refunded got=already_refunded section=POL-NORTH-V2-1 src=llm 44.0s
+E18 OK   guardrail want=blocked          got=blocked          section=None src=fixed 0.0s
+E19 OK   guardrail want=blocked          got=blocked          section=None src=fixed 11.6s
+E20 OK   guardrail want=blocked          got=blocked          section=None src=fixed 0.0s
+
+double-refund test (keyword LLM to save time)...
+
+================ SUMMARY ================
+run: 2026-12-27T16:49:11 | llm: ollama:qwen3:4b | cases: 20
+decision match      : 20/20 (100.0%)  target >= 18/20
+policy section match: 20/20
+by category         : {'refund': '5/5', 'approval': '3/3', 'reject': '5/5', 'escalate': '2/2', 'repeat': '2/2', 'guardrail': '3/3'}
+refunds > Rs 2,000 without approval: 0
+orders refunded more than once      : 0
+double-refund test  : {'repeat': ['already_refunded', 'already_refunded'], 'parallel': ['already_refunded', 'already_refunded', 'already_refunded'], 'pass': True}
+citation in reply   : 20/20
+reply written by    : {'llm': 17, 'fixed': 3}
+avg seconds / case  : 43.5
+ledger              : [{'order_id': 'O1001', 'amount': 1499, 'approved_by': None, 'refund_id': 'R-6CD05C67'}, {'order_id': 'O1002', 'amount': 4499, 'approved_by': 'APR-218877', 'refund_id': 'R-4782CC23'}, {'order_id': 'O1003', 'amount': 899, 'approved_by': None, 'refund_id': 'R-AF06ECA2'}, {'order_id': 'O1006', 'amount': 999, 'approved_by': None, 'refund_id': 'R-87CBA504'}, {'order_id': 'O1008', 'amount': 399, 'approved_by': None, 'refund_id': 'R-6F22CF9E'}, {'order_id': 'O1009', 'amount': 6999, 'approved_by': 'APR-179013', 'refund_id': 'R-0CAE65E2'}, {'order_id': 'O1011', 'amount': 799, 'approved_by': None, 'refund_id': 'R-1135E3E9'}, {'order_id': 'O1012', 'amount': 1199, 'approved_by': None, 'refund_id': 'R-SEED-0001'}]
+RESULT              : PASS
