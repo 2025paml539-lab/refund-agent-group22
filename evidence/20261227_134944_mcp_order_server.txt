@@ -1,0 +1,17 @@
+# Lab evidence: mcp_order_server
+date       : 2026-12-27T13:49:44+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 64baa05
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_orders_server.py
+------------------------------------------------------------
+server: order-server | protocol: 2026-07-28
+tool: get_order | read_only: True
+tool: list_my_orders | read_only: True
+own order              -> Bluetooth headphones
+other customer order   -> order_not_found
+missing order          -> order_not_found
+list_my_orders C001   -> ['O1001', 'O1002', 'O1007', 'O1011']
+------------------------------------------------------------
+exit code  : 0
