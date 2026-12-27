@@ -73,6 +73,17 @@ def reply_problem(reply, facts):
 def reply_ok(reply, facts):
     return not reply_problem(reply, facts)
 
+def pick_reply(raw):
+    """Read the reply text from qwen's JSON even if it used another key name."""
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        return str(data).strip()
+    val = data.get("reply") or data.get("message") or data.get("response") or data.get("text")
+    if not val:
+        strings = [v for v in data.values() if isinstance(v, str)]
+        val = max(strings, key=len) if strings else ""
+    return str(val).strip()
+
 class FakeLLM:
     name = "fake-keyword-llm"
     last_reply_source = "template"
@@ -134,11 +145,14 @@ class OllamaLLM:
         errors = []
         for _ in range(tries):
             try:
-                reply = str(json.loads(self.reply_llm.invoke(prompt).content).get("reply", "")).strip()
+                raw = self.reply_llm.invoke(prompt).content
+                reply = pick_reply(raw)
             except Exception as e:
                 errors.append(f"{type(e).__name__}: {str(e)[:80]}")
                 continue
             problem = reply_problem(reply, facts)
+            if problem == "empty":
+                problem = f"empty raw={raw[:100]!r}"
             if not problem:
                 self.last_reply_source, self.last_reply_error = "llm", "; ".join(errors)
                 return ensure_citations(reply, citations)

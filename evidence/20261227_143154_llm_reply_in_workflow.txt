@@ -1,0 +1,18 @@
+# Lab evidence: llm_reply_in_workflow
+date       : 2026-12-27T14:31:54+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 385e28d
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_reply_workflow.py
+------------------------------------------------------------
+R01 O1003 outcome=refunded source=template_fallback llm error='missing_order_id; missing_order_id' | 115.1s
+     Dear Ravi Kumar, thank you for contacting us about order O1003 (Cotton bedsheet set). We have approved a refund of Rs 899 because change of mind for a home item within 15 days. Refund R-D4D51C73 will reach your original payment method in 5 to 7 working days.
+Policy reference: [POL-SOUTH-V1-2] Change of mind (POL-SOUTH-V1)
+
+R02 O1006 outcome=refunded source=llm llm error='' | 68.3s
+     Hi Meera Iyer, your refund for order O1006 (Power bank) has been approved and paid of Rs 999. Refund ID: R-08D44970. The reason for refund is the parcel still in transit 3 days after expected date. This aligns with policy [POL-NORTH-V2-3]: If logistics reports parcel lost or in transit >2 days after expected date, full refund is given.
+
+1/2 replies written by qwen3
+------------------------------------------------------------
+exit code  : 0
