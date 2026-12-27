@@ -1,0 +1,18 @@
+# Lab evidence: llm_reply
+date       : 2026-12-27T14:10:06+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : ca4f335
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_reply.py
+------------------------------------------------------------
+--- O1001 refunded | source=llm | 19.7s
+Hi Asha, your order O1001 (headphones) has been refunded Rs 1499. Refund ID: R-TEST-0001. The refund was processed due to item damage within 14 days of delivery. This aligns with our policy [POL-NORTH-V2-1]: A full refund is given for a damaged item within 14 days of delivery.
+citation present: True | reply_ok: True
+
+--- O1002 rejected | source=llm | 29.4s
+Hi Asha, your order O1002 (smartwatch) was rejected with Rs 0 refund. The reason is electronics are not refunded for change of mind. This aligns with our policy: 'Electronics and appliances are not refunded for change of mind.' Policy reference: [POL-NORTH-V2-2]. No further action is needed.
+citation present: True | reply_ok: True
+
+------------------------------------------------------------
+exit code  : 0

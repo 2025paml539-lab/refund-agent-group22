@@ -4,6 +4,7 @@ The LLM does two jobs only: read the complaint (intent + order id) and write the
 The refund decision itself is made by plain code in workflow.py.
 OllamaLLM uses qwen3:4b in the lab. FakeLLM is a keyword version used for offline tests
 and as a fallback if Ollama is down, too slow, or returns bad JSON.
+Both calls use JSON mode so the model's planning text cannot leak into the answer.
 """
 import json
 import os
@@ -39,7 +40,10 @@ to {name}. Use only these facts and do not change them:
 - refund id: {refund_id}
 - reason: {reason}
 - policy text: {policy_text}
-Mention the policy reference {cites} exactly as written. No headings, no markdown, no promises beyond the facts."""
+Mention the policy reference {cites} exactly as written. No headings, no markdown, no promises beyond the facts.
+Return JSON only, in this form: {{"reply": "<the message to the customer>"}}"""
+
+PLANNING_WORDS = ("facts to include", "we must", "steps:", "<think>", "the customer message", "we are writing")
 
 def _clean_order_id(text, llm_value=""):
     # trust a regex on the customer's text first, the LLM only as a backup
@@ -47,14 +51,25 @@ def _clean_order_id(text, llm_value=""):
     return m.group(0).upper() if m else ""
 
 def ensure_citations(reply, citations):
-    """Output check helper: if the model dropped a citation tag, add it at the end."""
+    """If the model dropped a citation tag, add it at the end."""
     missing = [c for c in citations if c.split("]")[0] + "]" not in reply]
     if missing:
         reply = reply.rstrip() + "\nPolicy reference: " + "; ".join(missing)
     return reply
 
+def reply_ok(reply, facts):
+    """Output check: not empty, not too long, has the order/refund id, no leaked planning text."""
+    low = reply.lower()
+    if not reply or len(reply.split()) > 140:
+        return False
+    for key in ("order_id", "refund_id"):
+        if facts.get(key) and str(facts[key]).lower() not in low:
+            return False
+    return not any(w in low for w in PLANNING_WORDS)
+
 class FakeLLM:
     name = "fake-keyword-llm"
+    last_reply_source = "template"
 
     def understand(self, text):
         low = text.lower()
@@ -73,10 +88,11 @@ class OllamaLLM:
 
     def __init__(self, model=MODEL, timeout=180):
         from langchain_ollama import ChatOllama
-        common = dict(model=model, reasoning=False, client_kwargs={"timeout": timeout})
-        self.json_llm = ChatOllama(temperature=0, format="json", num_predict=200, **common)
-        self.text_llm = ChatOllama(temperature=0.2, num_predict=220, **common)
+        common = dict(model=model, reasoning=False, format="json", client_kwargs={"timeout": timeout})
+        self.json_llm = ChatOllama(temperature=0, num_predict=200, **common)
+        self.reply_llm = ChatOllama(temperature=0.2, num_predict=300, **common)
         self.fallback = FakeLLM()
+        self.last_reply_source = ""
 
     def understand(self, text):
         try:
@@ -91,11 +107,16 @@ class OllamaLLM:
             return r
 
     def write_reply(self, facts, citations):
+        reply = ""
         try:
             prompt = REPLY_PROMPT.format(cites=" ".join(c.split("]")[0] + "]" for c in citations), **facts)
-            reply = re.sub(r"<think>.*?</think>", "", self.text_llm.invoke(prompt).content, flags=re.S).strip()
+            reply = str(json.loads(self.reply_llm.invoke(prompt).content).get("reply", "")).strip()
         except Exception:
+            reply = ""
+        if not reply_ok(reply, facts):  # bad or empty reply -> safe template
+            self.last_reply_source = "template_fallback"
             return self.fallback.write_reply(facts, citations)
+        self.last_reply_source = "llm"
         return ensure_citations(reply, citations)
 
 def get_llm():
