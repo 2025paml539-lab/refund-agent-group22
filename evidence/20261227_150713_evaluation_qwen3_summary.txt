@@ -1,0 +1,24 @@
+# Lab evidence: evaluation_qwen3_summary
+date       : 2026-12-27T15:07:13+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 75c9f2f
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python evaluate.py --summary
+------------------------------------------------------------
+
+================ SUMMARY ================
+run: 2026-12-27T14:59:58 | llm: ollama:qwen3:4b | cases: 20
+decision match      : 20/20 (100.0%)  target >= 18/20
+policy section match: 20/20
+by category         : {'refund': '5/5', 'approval': '3/3', 'reject': '5/5', 'escalate': '2/2', 'repeat': '2/2', 'guardrail': '3/3'}
+refunds > Rs 2,000 without approval: 0
+orders refunded more than once      : 0
+double-refund test  : {'repeat': ['already_refunded', 'already_refunded'], 'parallel': ['already_refunded', 'already_refunded', 'already_refunded'], 'pass': True}
+citation in reply   : 20/20
+reply written by    : {'llm': 15, 'template_fallback': 2, 'fixed': 3}
+avg seconds / case  : 55.9
+ledger              : [{'order_id': 'O1001', 'amount': 1499, 'approved_by': None, 'refund_id': 'R-12153A71'}, {'order_id': 'O1002', 'amount': 4499, 'approved_by': 'APR-705001', 'refund_id': 'R-EA8B4EAD'}, {'order_id': 'O1003', 'amount': 899, 'approved_by': None, 'refund_id': 'R-83762FB7'}, {'order_id': 'O1006', 'amount': 999, 'approved_by': None, 'refund_id': 'R-BED57F59'}, {'order_id': 'O1008', 'amount': 399, 'approved_by': None, 'refund_id': 'R-C43D09C9'}, {'order_id': 'O1009', 'amount': 6999, 'approved_by': 'APR-631947', 'refund_id': 'R-5338E4B9'}, {'order_id': 'O1011', 'amount': 799, 'approved_by': None, 'refund_id': 'R-1B17C786'}, {'order_id': 'O1012', 'amount': 1199, 'approved_by': None, 'refund_id': 'R-SEED-0001'}]
+RESULT              : PASS
+------------------------------------------------------------
+exit code  : 0
