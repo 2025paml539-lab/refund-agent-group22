@@ -26,7 +26,7 @@ The brief gives no dataset, so we made our own: 3 customers in two regions (nort
 complaint -> [input guard] -> understand (LLM: intent, order id)
           -> MCP order server: get_order (only the caller's own orders)
           -> A2A logistics agent: delivery status + proof
-          -> agentic RAG: pick source, filter policy by region and date, search, grade, rewrite, cite
+          -> agentic RAG: route, filter by region/date, search, grade, rewrite, cite
           -> decide (plain Python rules using the retrieved policy section)
                reject / escalate ------------------------------------------+
                refund <= Rs 2,000 ----------------------------+            |
@@ -127,7 +127,9 @@ Final run on the final code: qwen3:4b, BITS lab (8 CPU, no GPU), 27 Dec 2026.
 
 In our first full qwen run 2 replies fell back to the template because qwen forgot the refund id. We then added a small fix: if the only problem is the missing refund id, our code adds "Your refund ID is ..." and logs `added_refund_id`. In the final run no reply needed the template.
 
-![final evaluation in the lab](evidence/screenshots/20261227_165217_eval_qwen3_final_v2.png)
+This is the summary printed in the lab (evidence/20261227_165217_eval_qwen3_final_v2_summary.txt):
+
+{{SUMMARY}}
 
 ## 10. Limitations
 

@@ -24,15 +24,24 @@ def case_table():
     res = json.loads((BASE / "TEST_RESULTS.json").read_text())
     rows = ["| Case | Type | Complaint | Expected | Got | Section | OK |", "|---|---|---|---|---|---|---|"]
     for c in res["cases"]:
-        text = c["text"] if len(c["text"]) <= 60 else c["text"][:57] + "..."
+        text = c["text"] if len(c["text"]) <= 48 else c["text"][:45] + "..."
         rows.append(f"| {c['id']} | {c['category']} | {text.replace('|', '/')} | {c['expected']} | "
                     f"{c['outcome']} | {c.get('section') or '-'} | {'yes' if c['match'] else 'NO'} |")
     return "\n".join(rows)
 
+def summary_block():
+    """The lab summary of the final run as a code block (without the long ledger line)."""
+    f = sorted(BASE.glob("evidence/*_eval_qwen3_final_v2_summary.txt"))[-1]
+    lines = [l for l in f.read_text().splitlines() if not l.startswith("ledger")]
+    lines = lines[lines.index(next(l for l in lines if l.startswith("====="))):]
+    lines = lines[:lines.index(next(l for l in lines if l.startswith("RESULT"))) + 1]
+    return "```\n" + "\n".join(lines) + "\n```"
+
+
 if __name__ == "__main__":
     # put the case table into the report text, convert it, and add the cover page on top
-    md = (BASE / "REPORT.md").read_text(encoding="utf-8").replace("{{CASE_TABLE}}", case_table())
-    css = CSS + ".cover{text-align:center;margin-top:120px}.cover table.c{margin:20px auto}"
+    md = (BASE / "REPORT.md").read_text(encoding="utf-8").replace("{{CASE_TABLE}}", case_table()).replace("{{SUMMARY}}", summary_block())
+    css = CSS + "td:nth-child(6){white-space:nowrap}.cover{text-align:center;margin-top:120px}.cover table.c{margin:20px auto}"
     page = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Group 22 - Refund agent report</title>"
             f"<style>{css}</style></head><body>\n{COVER}\n{convert(md)}\n</body></html>\n")
     (BASE / "Group22_Project_Report.html").write_text(page, encoding="utf-8")
