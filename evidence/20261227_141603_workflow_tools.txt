@@ -1,0 +1,19 @@
+# Lab evidence: workflow_tools
+date       : 2026-12-27T14:16:03+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : c7bdeed
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_tools.py
+------------------------------------------------------------
+PASS | MCP get_order own order -> Bluetooth headphones Rs 1499 | order-server 2026-07-28
+PASS | MCP get_order other customer's order hidden -> order_not_found
+PASS | A2A delivery O1006 in transit -> in_transit expected 2026-12-24 | TASK_STATE_COMPLETED
+PASS | A2A delivery O1010 delivered, no proof -> delivered proof=none
+PASS | MCP create_refund first call creates -> R-DE4076DA
+PASS | MCP create_refund retry does not pay twice -> same_request_retried same id: True
+PASS | MCP create_refund above limit needs approval -> approval_required
+
+7/7 tool checks passed (temp ledger: ledger_test.db)
+------------------------------------------------------------
+exit code  : 0
