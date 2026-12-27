@@ -175,7 +175,18 @@ def decide_rule(state):
     dec["section_retrieved"] = sec in r["hit_ids"]
     if dec["decision"] == "refund" and dec["amount"] > g.REFUND_LIMIT:
         dec["needs_approval"] = True
-    return {"decision": dec, "trace": step(state, "decide", **dec)}
+    upd = {"decision": dec}
+    trace = step(state, "decide", **dec)
+    if dec["decision"] == "refund":  # already paid? then no approval and no payment call
+        ex = tools.get_refund(state["order"]["order_id"])
+        trace = step({**state, "trace": trace}, "mcp_get_refund", result=ex)
+        if ex.get("refund"):
+            rf = ex["refund"]
+            upd["refund"] = {**rf, "created": False, "status": "already_refunded", "tries": []}
+            upd["decision"] = {**dec, "needs_approval": False,
+                               "reason": f"this order was already refunded earlier (refund {rf['refund_id']}), so no second refund is made"}
+    upd["trace"] = trace
+    return upd
 
 def human_approval(state):
     dec = state["decision"]
@@ -247,13 +258,14 @@ def write_reply(state):
     model = llm()
     text = model.write_reply(facts, cites)
     source = getattr(model, "last_reply_source", "llm")
+    reply_error = getattr(model, "last_reply_error", "")
     og = g.check_output(text, cites, facts)
     if not og["ok"]:  # output guard failed -> safe template, checked again
         first = og["reason"]
         text, source = FakeLLM().write_reply(facts, cites), "template_fallback"
         og = {**g.check_output(text, cites, facts), "first_try": first}
     return {"reply": text, "output_guard": og, "reply_source": source,
-            "trace": step(state, "reply", outcome=outcome, source=source, citations=sections, output_guard=og)}
+            "trace": step(state, "reply", outcome=outcome, source=source, citations=sections, output_guard=og, reply_error=reply_error)}
 
 # ---------------- routing ----------------
 def after_input(s):
@@ -264,6 +276,8 @@ def after_order(s):
 
 def after_decide(s):
     d = s["decision"]
+    if s.get("refund"):  # already refunded earlier
+        return "write_reply"
     if d["decision"] != "refund":
         return "write_reply"
     return "human_approval" if d.get("needs_approval") else "pay_refund"
@@ -300,6 +314,7 @@ def summary(s):
             "refund_created": rf.get("created"), "refund_tries": rf.get("tries"),
             "input_guard": (s.get("guard") or {}).get("reason"), "output_guard": (s.get("output_guard") or {}).get("reason"),
             "reply_source": s.get("reply_source"), "reply": s.get("reply"),
+            "reply_error": next((t.get("reply_error") for t in s.get("trace", []) if t["step"] == "reply"), None),
             "steps": [t["step"] for t in s.get("trace", [])]}
 
 def run_case(case_id, customer_id, text, approver=None):

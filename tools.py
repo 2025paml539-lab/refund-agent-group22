@@ -80,3 +80,7 @@ async def _ask_logistics(order_id):
 def delivery_status(order_id):
     ensure_logistics_agent()
     return asyncio.run(_ask_logistics(order_id))
+
+def get_refund(order_id):
+    """Read-only ledger lookup (payment MCP server): the refund already paid for this order, if any."""
+    return asyncio.run(_call("payments_server.py", "get_refund", {"order_id": order_id}))

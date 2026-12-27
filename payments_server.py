@@ -76,5 +76,17 @@ def create_refund(order_id: str, amount: int, idempotency_key: str, approval_id:
         raise RuntimeError("payment gateway timeout (simulated) - refund saved but reply lost")
     return {"created": True, "refund": new}
 
+READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+
+@mcp.tool(annotations=READ)
+def get_refund(order_id: str) -> dict:
+    """Read-only: return the refund already paid for this order, or refund=None."""
+    con = connect()
+    try:
+        row = con.execute("SELECT * FROM refunds WHERE order_id = ?", (order_id,)).fetchone()
+    finally:
+        con.close()
+    return {"refund": dict(zip(COLS, row)) if row else None}
+
 if __name__ == "__main__":
     mcp.run()  # stdio

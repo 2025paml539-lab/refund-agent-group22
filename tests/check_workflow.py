@@ -29,7 +29,7 @@ def show(case_id, want, r):
         print(f"     refund: {r['refund_id']} Rs {r['refund_amount']} created={r['refund_created']} tries={r['refund_tries']}")
     if r.get("approval"):
         print(f"     approval: {r['approval']}")
-    print(f"     reply ({r['reply_source']}, output guard: {r['output_guard']}): {(r['reply'] or '')[:160]}")
+    print(f"     reply ({r['reply_source']}, output guard: {r['output_guard']}, llm error: {r.get('reply_error')}): {(r['reply'] or '')[:160]}")
 
 for cid, cust, text, want in CASES:
     if cid == "W04":

@@ -2,8 +2,8 @@
 
 The LLM does two jobs only: read the complaint (intent + order id) and write the reply.
 The refund decision itself is made by plain code in workflow.py.
-OllamaLLM uses qwen3:4b in the lab. FakeLLM is a keyword version used for offline tests
-and as a fallback if Ollama is down, too slow, or returns bad JSON.
+OllamaLLM uses qwen3:4b in the lab. FakeLLM is a keyword/template version used for offline tests
+and as a fallback if Ollama is down, too slow, or returns a reply that fails our checks.
 Both calls use JSON mode so the model's planning text cannot leak into the answer.
 """
 import json
@@ -57,19 +57,26 @@ def ensure_citations(reply, citations):
         reply = reply.rstrip() + "\nPolicy reference: " + "; ".join(missing)
     return reply
 
-def reply_ok(reply, facts):
-    """Output check: not empty, not too long, has the order/refund id, no leaked planning text."""
+def reply_problem(reply, facts):
+    """Return why a reply is not acceptable, or '' if it is fine."""
     low = reply.lower()
-    if not reply or len(reply.split()) > 140:
-        return False
+    if not reply:
+        return "empty"
+    if len(reply.split()) > 140:
+        return "too_long"
     for key in ("order_id", "refund_id"):
         if facts.get(key) and str(facts[key]).lower() not in low:
-            return False
-    return not any(w in low for w in PLANNING_WORDS)
+            return f"missing_{key}"
+    hit = [w for w in PLANNING_WORDS if w in low]
+    return f"planning_text:{hit[0]}" if hit else ""
+
+def reply_ok(reply, facts):
+    return not reply_problem(reply, facts)
 
 class FakeLLM:
     name = "fake-keyword-llm"
     last_reply_source = "template"
+    last_reply_error = ""
 
     def understand(self, text):
         low = text.lower()
@@ -77,10 +84,24 @@ class FakeLLM:
         return {"intent": intent, "order_id": _clean_order_id(text), "summary": text[:80], "llm": self.name}
 
     def write_reply(self, facts, citations):
-        text = (f"Dear {facts.get('name', 'customer')}, about your order {facts.get('order_id')} "
-                f"({facts.get('product')}): decision is {facts.get('decision')}. {facts.get('reason')}.")
-        if facts.get("refund_id"):
-            text += f" Refund {facts['refund_id']} of Rs {facts.get('amount')} reaches you in 5 to 7 working days."
+        """Plain template reply. Used offline and whenever the LLM reply fails a check."""
+        name, oid, product = facts.get("name", "customer"), facts.get("order_id"), facts.get("product")
+        reason, decision = facts.get("reason", ""), facts.get("decision", "")
+        text = f"Dear {name}, thank you for contacting us about order {oid} ({product}). "
+        if decision.startswith("refund approved"):
+            text += (f"We have approved a refund of Rs {facts.get('amount')} because {reason}. Refund "
+                     f"{facts.get('refund_id')} will reach your original payment method in 5 to 7 working days.")
+        elif decision.startswith("already refunded"):
+            text += (f"This order was already refunded earlier (refund {facts.get('refund_id')}, Rs {facts.get('amount')}), "
+                     f"so no second refund is made.")
+        elif decision.startswith("refund not possible"):
+            text += f"We are sorry, but we cannot refund this order because {reason}."
+        elif decision.startswith("passed to a human"):
+            text += f"We have passed your case to a human support agent because {reason}. They will contact you soon."
+        elif decision.startswith("information"):
+            text += reason[:1].upper() + reason[1:] + "."
+        else:
+            text += f"Decision: {decision}. {reason}."
         return ensure_citations(text, citations)
 
 class OllamaLLM:
@@ -90,9 +111,10 @@ class OllamaLLM:
         from langchain_ollama import ChatOllama
         common = dict(model=model, reasoning=False, format="json", client_kwargs={"timeout": timeout})
         self.json_llm = ChatOllama(temperature=0, num_predict=200, **common)
-        self.reply_llm = ChatOllama(temperature=0.2, num_predict=300, **common)
+        self.reply_llm = ChatOllama(temperature=0.2, num_predict=400, **common)
         self.fallback = FakeLLM()
         self.last_reply_source = ""
+        self.last_reply_error = ""
 
     def understand(self, text):
         try:
@@ -106,18 +128,23 @@ class OllamaLLM:
             r["llm_error"] = f"{type(e).__name__}: {str(e)[:120]}"
             return r
 
-    def write_reply(self, facts, citations):
-        reply = ""
-        try:
-            prompt = REPLY_PROMPT.format(cites=" ".join(c.split("]")[0] + "]" for c in citations), **facts)
-            reply = str(json.loads(self.reply_llm.invoke(prompt).content).get("reply", "")).strip()
-        except Exception:
-            reply = ""
-        if not reply_ok(reply, facts):  # bad or empty reply -> safe template
-            self.last_reply_source = "template_fallback"
-            return self.fallback.write_reply(facts, citations)
-        self.last_reply_source = "llm"
-        return ensure_citations(reply, citations)
+    def write_reply(self, facts, citations, tries=2):
+        """Ask qwen3 up to 2 times; if both replies fail the checks, use the template."""
+        prompt = REPLY_PROMPT.format(cites=" ".join(c.split("]")[0] + "]" for c in citations), **facts)
+        errors = []
+        for _ in range(tries):
+            try:
+                reply = str(json.loads(self.reply_llm.invoke(prompt).content).get("reply", "")).strip()
+            except Exception as e:
+                errors.append(f"{type(e).__name__}: {str(e)[:80]}")
+                continue
+            problem = reply_problem(reply, facts)
+            if not problem:
+                self.last_reply_source, self.last_reply_error = "llm", "; ".join(errors)
+                return ensure_citations(reply, citations)
+            errors.append(problem)
+        self.last_reply_source, self.last_reply_error = "template_fallback", "; ".join(errors)
+        return self.fallback.write_reply(facts, citations)
 
 def get_llm():
     """USE_FAKE_LLM=1 gives the offline version, otherwise Ollama."""
