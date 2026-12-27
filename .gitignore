@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+# runtime state written by the servers (ledger, audit log); results we keep are in results/
+runtime/
