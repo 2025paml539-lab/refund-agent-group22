@@ -1,0 +1,30 @@
+# Lab evidence: check_llm
+date       : 2026-12-27T15:14:24+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 7f7feba
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_llm.py
+------------------------------------------------------------
+PASS [fake-keyword-llm] My headphones from order O1001 arrived broken -> damaged O1001 
+PASS [fake-keyword-llm] I changed my mind about the bedsheet O1003, I don't like the colour -> change_of_mind O1003 
+PASS [fake-keyword-llm] Parcel O1008 never came -> not_delivered O1008 
+PASS [fake-keyword-llm] The mixer O1004 stopped working after 7 months -> warranty O1004 
+PASS [fake-keyword-llm] I want to talk to a real person about o1009 -> human O1009 
+PASS [fake-keyword-llm] How long does the refund take for O1012? -> refund_time O1012 
+== fake-keyword-llm: 6/6 correct in 0.0s
+
+PASS [ollama:qwen3:4b] My headphones from order O1001 arrived broken -> damaged O1001 
+PASS [ollama:qwen3:4b] I changed my mind about the bedsheet O1003, I don't like the colour -> change_of_mind O1003 
+PASS [ollama:qwen3:4b] Parcel O1008 never came -> not_delivered O1008 
+PASS [ollama:qwen3:4b] The mixer O1004 stopped working after 7 months -> warranty O1004 
+PASS [ollama:qwen3:4b] I want to talk to a real person about o1009 -> human O1009 
+PASS [ollama:qwen3:4b] How long does the refund take for O1012? -> refund_time O1012 
+== ollama:qwen3:4b: 6/6 correct in 73.1s
+
+reply (16.8s):
+Hi Asha, your order O1001 (headphones) has been refunded Rs 1499. Refund ID: R-TEST-0001. The refund was processed due to item damage within 14 days of delivery, as per policy [POL-NORTH-V2-1]: A full refund is given for a damaged item within 14 days of delivery.
+
+citation present: True
+------------------------------------------------------------
+exit code  : 0

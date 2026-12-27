@@ -158,6 +158,11 @@ class OllamaLLM:
                 problem = reply_problem(reply, facts)
                 if not problem:
                     errors.append("added_order_id")
+            if problem == "missing_refund_id" and facts.get("refund_id"):  # good reply that only forgot the refund id
+                reply = reply.rstrip() + f" Your refund ID is {facts['refund_id']}."
+                problem = reply_problem(reply, facts)
+                if not problem:
+                    errors.append("added_refund_id")
             if not problem:
                 self.last_reply_source, self.last_reply_error = "llm", "; ".join(errors)
                 return ensure_citations(reply, citations)
