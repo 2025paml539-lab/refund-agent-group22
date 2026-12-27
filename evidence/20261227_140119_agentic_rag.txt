@@ -1,0 +1,41 @@
+# Lab evidence: agentic_rag
+date       : 2026-12-27T14:01:19+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : 50ae44b
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python tests/check_rag.py
+------------------------------------------------------------
+PASS | my headphones arrived broken | north 2026-12-15
+      policy=POL-NORTH-V2 found=True hits=['FAQ-4', 'POL-NORTH-V2-1', 'FAQ-3'] tries=2
+      cite [FAQ-4] Headphones and earbuds (FAQ-GENERAL)
+      cite [POL-NORTH-V2-1] Damaged, defective or wrong item (POL-NORTH-V2)
+      cite [FAQ-3] Do I need to return the item? (FAQ-GENERAL)
+PASS | my headphones arrived broken | north 2026-11-25
+      policy=POL-NORTH-V1 found=True hits=['FAQ-4', 'POL-NORTH-V1-1', 'FAQ-3'] tries=2
+      cite [FAQ-4] Headphones and earbuds (FAQ-GENERAL)
+      cite [POL-NORTH-V1-1] Damaged, defective or wrong item (POL-NORTH-V1)
+      cite [FAQ-3] Do I need to return the item? (FAQ-GENERAL)
+PASS | I changed my mind about the bedsheet, I don't like the colour | south 2026-12-10
+      policy=POL-SOUTH-V1 found=True hits=['POL-SOUTH-V1-2'] tries=1
+      cite [POL-SOUTH-V1-2] Change of mind (POL-SOUTH-V1)
+PASS | my parcel never came | north 2026-12-20
+      policy=POL-NORTH-V2 found=True hits=['POL-NORTH-V2-3'] tries=2
+      cite [POL-NORTH-V2-3] Not delivered (POL-NORTH-V2)
+PASS | my order is late and still not here | south 2026-12-20
+      policy=POL-SOUTH-V1 found=True hits=['POL-SOUTH-V1-3'] tries=2
+      cite [POL-SOUTH-V1-3] Not delivered (POL-SOUTH-V1)
+PASS | the mixer stopped working after 7 months | north 2026-05-02
+      policy=POL-NORTH-V1 found=True hits=['WAR-2', 'POL-NORTH-V1-4', 'WAR-1'] tries=2
+      cite [WAR-2] Remedy under warranty (WAR-TERMS)
+      cite [POL-NORTH-V1-4] Outside the window (POL-NORTH-V1)
+      cite [WAR-1] What the warranty covers (WAR-TERMS)
+PASS | can I talk to a person please | north 2026-12-15
+      policy=POL-NORTH-V2 found=True hits=['FAQ-2'] tries=1
+      cite [FAQ-2] Can I talk to a person? (FAQ-GENERAL)
+PASS | what is the capital of France | north 2026-12-15
+      policy=POL-NORTH-V2 found=False hits=[] tries=3
+
+8/8 RAG checks passed
+------------------------------------------------------------
+exit code  : 0
