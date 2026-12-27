@@ -153,6 +153,11 @@ class OllamaLLM:
             problem = reply_problem(reply, facts)
             if problem == "empty":
                 problem = f"empty raw={raw[:100]!r}"
+            if problem == "missing_order_id":  # good reply that only forgot the order id
+                reply = f"Order {facts['order_id']}: {reply}"
+                problem = reply_problem(reply, facts)
+                if not problem:
+                    errors.append("added_order_id")
             if not problem:
                 self.last_reply_source, self.last_reply_error = "llm", "; ".join(errors)
                 return ensure_citations(reply, citations)

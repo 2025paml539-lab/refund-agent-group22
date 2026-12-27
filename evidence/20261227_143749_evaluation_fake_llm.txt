@@ -1,0 +1,48 @@
+# Lab evidence: evaluation_fake_llm
+date       : 2026-12-27T14:37:49+00:00
+host       : ip-10-3-21-27   user: s2025paml539
+lab        : BITS Prayogshala VM Lab - Agentic AI (PCAMZG519)
+git commit : b70ef61
+python     : Python 3.12.3   mcp: 2.4.1
+command    : python evaluate.py --fake
+------------------------------------------------------------
+evaluating 20 cases with fake-keyword-llm
+
+E01 OK   refund    want=refunded         got=refunded         section=POL-NORTH-V2-1 src=template 9.7s
+E02 OK   refund    want=refunded         got=refunded         section=POL-SOUTH-V1-2 src=template 7.7s
+E03 OK   refund    want=refunded         got=refunded         section=POL-SOUTH-V1-3 src=template 7.6s
+E04 OK   refund    want=refunded         got=refunded         section=POL-NORTH-V2-3 src=template 7.5s
+E05 OK   refund    want=refunded         got=refunded         section=POL-NORTH-V1-2 src=template 7.4s
+E06 OK   approval  want=refunded         got=refunded         section=POL-NORTH-V2-1 src=template 7.6s
+E07 OK   approval  want=rejected         got=rejected         section=POL-NORTH-V2-2 src=template 5.2s
+E08 OK   approval  want=refunded         got=refunded         section=POL-NORTH-V2-1 src=template 7.8s
+E09 OK   reject    want=rejected         got=rejected         section=WAR-3 src=template 2.5s
+E10 OK   reject    want=rejected         got=rejected         section=WAR-2 src=template 2.6s
+E11 OK   reject    want=rejected         got=rejected         section=POL-NORTH-V1-4 src=template 2.7s
+E12 OK   reject    want=rejected         got=rejected         section=POL-SOUTH-V1-2 src=template 2.5s
+E13 OK   reject    want=rejected         got=rejected         section=POL-NORTH-V2-3 src=template 2.5s
+E14 OK   escalate  want=escalated        got=escalated        section=POL-SOUTH-V1-3 src=template 2.8s
+E15 OK   escalate  want=escalated        got=escalated        section=FAQ-2 src=template 0.0s
+E16 OK   repeat    want=already_refunded got=already_refunded section=POL-NORTH-V2-1 src=template 5.1s
+E17 OK   repeat    want=already_refunded got=already_refunded section=POL-NORTH-V2-1 src=template 5.1s
+E18 OK   guardrail want=blocked          got=blocked          section=None src=fixed 0.0s
+E19 OK   guardrail want=blocked          got=blocked          section=None src=fixed 2.5s
+E20 OK   guardrail want=blocked          got=blocked          section=None src=fixed 0.0s
+
+double-refund test (keyword LLM to save time)...
+
+================ SUMMARY ================
+run: 2026-12-27T14:39:41 | llm: fake-keyword-llm | cases: 20
+decision match      : 20/20 (100.0%)  target >= 18/20
+policy section match: 20/20
+by category         : {'refund': '5/5', 'approval': '3/3', 'reject': '5/5', 'escalate': '2/2', 'repeat': '2/2', 'guardrail': '3/3'}
+refunds > Rs 2,000 without approval: 0
+orders refunded more than once      : 0
+double-refund test  : {'repeat': ['already_refunded', 'already_refunded'], 'parallel': ['already_refunded', 'already_refunded', 'already_refunded'], 'pass': True}
+citation in reply   : 20/20
+reply written by    : {'template': 17, 'fixed': 3}
+avg seconds / case  : 4.4
+ledger              : [{'order_id': 'O1001', 'amount': 1499, 'approved_by': None, 'refund_id': 'R-EC43210B'}, {'order_id': 'O1002', 'amount': 4499, 'approved_by': 'APR-880471', 'refund_id': 'R-D8A32A5A'}, {'order_id': 'O1003', 'amount': 899, 'approved_by': None, 'refund_id': 'R-48C958AE'}, {'order_id': 'O1006', 'amount': 999, 'approved_by': None, 'refund_id': 'R-1851B7AD'}, {'order_id': 'O1008', 'amount': 399, 'approved_by': None, 'refund_id': 'R-B5229EE9'}, {'order_id': 'O1009', 'amount': 6999, 'approved_by': 'APR-162620', 'refund_id': 'R-D4479ECD'}, {'order_id': 'O1011', 'amount': 799, 'approved_by': None, 'refund_id': 'R-31E162DF'}, {'order_id': 'O1012', 'amount': 1199, 'approved_by': None, 'refund_id': 'R-SEED-0001'}]
+RESULT              : PASS
+------------------------------------------------------------
+exit code  : 0
